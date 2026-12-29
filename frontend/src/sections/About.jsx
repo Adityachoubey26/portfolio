@@ -1,177 +1,252 @@
-import React, { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
-import character from '../assets/3D_character.png';
+import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Code2, BookOpen, Users, Target } from 'lucide-react';
+import adityaPortrait from '../assets/Aditya_Photo.png';
+
+const VALUES = [
+  {
+    id: 'build',
+    title: 'Build',
+    description: 'Turn ideas into working products.',
+    icon: Code2,
+  },
+  {
+    id: 'learn',
+    title: 'Learn',
+    description: 'Explore new tools and improve my craft.',
+    icon: BookOpen,
+  },
+  {
+    id: 'collaborate',
+    title: 'Collaborate',
+    description: 'Work with peers, share knowledge and grow together.',
+    icon: Users,
+  },
+];
 
 export const About = () => {
-  const containerRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
-  // Mouse tracking logic for 3D effect
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const springConfig = { damping: 25, stiffness: 150 };
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), springConfig);
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), springConfig);
-
-  const badge1X = useTransform(mouseX, [-0.5, 0.5], [15, -15]);
-  const badge1Y = useTransform(mouseY, [-0.5, 0.5], [15, -15]);
-  const badge2X = useTransform(mouseX, [-0.5, 0.5], [-20, 20]);
-  const badge2Y = useTransform(mouseY, [-0.5, 0.5], [8, -8]);
-
-  const handleMouseMove = (e) => {
-    if (shouldReduceMotion || !containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(x);
-    mouseY.set(y);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
+  const fadeUp = (delay = 0, yOffset = 14) => ({
+    initial: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: yOffset },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.2 },
+    transition: {
+      duration: shouldReduceMotion ? 0.2 : 0.48,
+      delay: shouldReduceMotion ? 0 : delay,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  });
 
   return (
-    <section id="about" className="section-padding relative overflow-hidden bg-transparent">
-      <div className="container-custom relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Left Side: Interactive 3D Character Presentation */}
-          <div
-            ref={containerRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            className="relative flex justify-center order-2 lg:order-1 profile-card-container"
-          >
-            {/* Ambient backlight glow */}
-            <div
-              className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-teal-400/15 via-cyan-400/10 to-emerald-300/10 blur-2xl -z-10 opacity-70"
-              aria-hidden="true"
-            />
-
+    <section
+      id="about"
+      aria-label="About Me"
+      className="relative bg-white dark:bg-[#0b110e] pt-6 pb-8 md:pt-7 md:pb-9 lg:pt-7 lg:pb-10 scroll-mt-20 overflow-x-clip transition-colors duration-200"
+    >
+      <div className="container-custom">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 xl:gap-16 items-center">
+          {/* ============================================================ */}
+          {/* LEFT COLUMN — Real Studio Portrait & Floating Identity Badge */}
+          {/* ============================================================ */}
+          <div className="lg:col-span-4 flex justify-center lg:justify-start">
             <motion.div
-              style={{
-                rotateX: shouldReduceMotion ? 0 : rotateX,
-                rotateY: shouldReduceMotion ? 0 : rotateY,
-                transformStyle: 'preserve-3d',
-              }}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="relative w-full max-w-[420px] aspect-[4/5] rounded-3xl bg-white border border-slate-200/80 shadow-card hover:shadow-card-hover group overflow-hidden p-4"
+              {...fadeUp(0, 18)}
+              className="relative w-full max-w-[330px] sm:max-w-[350px] lg:max-w-[360px]"
             >
-              {/* Subtle background gradient inside card */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-teal-50/60 via-slate-50/40 to-cyan-50/30 rounded-3xl" />
-
-              <motion.img
-                src={character}
-                alt="Aditya Choubey 3D Avatar"
-                style={{ translateZ: shouldReduceMotion ? 0 : 30 }}
-                className="w-full h-full object-contain relative z-10 drop-shadow-[0_15px_35px_rgba(15,23,42,0.15)] scale-105"
+              {/* Soft pale mint-green organic backing shape */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -top-4 -left-4 right-2 -bottom-4 rounded-[44px] bg-[#e7f1ea] dark:bg-emerald-950/35 -rotate-[4deg]"
               />
 
-              {/* Floating Code Snippet inside the card */}
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-slate-900/90 text-white border border-slate-800 shadow-xl backdrop-blur-md z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                  <span className="text-[10px] text-slate-400 font-mono ml-1.5">developer.ts</span>
+              {/* Small decorative forest-green strokes near top-right */}
+              <svg
+                aria-hidden="true"
+                width="38"
+                height="32"
+                viewBox="0 0 38 32"
+                fill="none"
+                className="pointer-events-none select-none hidden sm:block absolute -top-6 -right-8 text-[#184b31] dark:text-emerald-400 z-10"
+              >
+                <line
+                  x1="6"
+                  y1="3"
+                  x2="5"
+                  y2="14"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="21"
+                  y1="5"
+                  x2="15"
+                  y2="16"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="34"
+                  y1="15"
+                  x2="23"
+                  y2="23"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              {/* Main Portrait Container */}
+              <div className="relative z-10 aspect-[4/5] w-full rounded-[28px] overflow-hidden border-[5px] border-white dark:border-[#131c18] bg-slate-100 dark:bg-[#141c19] shadow-[0_22px_48px_-18px_rgba(24,75,49,0.22)]">
+                <img
+                  src={adityaPortrait}
+                  alt="Aditya Choubey — Full Stack Developer"
+                  className="w-full h-full object-cover object-[50%_18%]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              {/* Floating White Identity Badge (lower-left overlap) */}
+              <motion.div
+                {...fadeUp(0.22, 10)}
+                className="absolute bottom-5 -left-2 sm:-left-6 lg:-left-7 z-20 inline-flex items-center gap-3 pl-2.5 pr-5 py-2 rounded-full bg-white dark:bg-[#131c18] border border-slate-200/80 dark:border-white/12 shadow-[0_14px_30px_-12px_rgba(15,29,46,0.18)]"
+              >
+                <div className="w-10 h-10 rounded-full bg-[#1f5c3e] dark:bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-[0_4px_12px_-4px_rgba(24,75,49,0.45)]">
+                  <Code2 size={18} strokeWidth={2.1} aria-hidden="true" />
                 </div>
-                <p className="text-[11px] text-slate-300 font-mono leading-relaxed">
-                  <span className="text-teal-400">const</span> developer = {'{'}<br />
-                  &nbsp;&nbsp;name: <span className="text-amber-300">"Aditya Choubey"</span>,<br />
-                  &nbsp;&nbsp;focus: <span className="text-amber-300">"Frontend & Community"</span><br />
-                  {'}'};
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Decorative Floating Badges Outside */}
-            <motion.div
-              style={{
-                x: shouldReduceMotion ? 0 : badge1X,
-                y: shouldReduceMotion ? 0 : badge1Y,
-              }}
-              className="absolute -top-6 -right-4 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl border border-slate-200/90 shadow-soft z-20 flex items-center gap-2"
-            >
-              <span className="text-2xl">🚀</span>
-              <div>
-                <p className="text-[11px] font-bold text-slate-900 leading-tight">Visionary</p>
-                <p className="text-[10px] text-slate-500 font-medium">Impact-Driven</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              style={{
-                x: shouldReduceMotion ? 0 : badge2X,
-                y: shouldReduceMotion ? 0 : badge2Y,
-              }}
-              className="absolute -bottom-4 -left-6 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-200/90 shadow-soft hidden md:flex items-center gap-2 z-20"
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[11px] font-semibold text-slate-700">Open for Collaboration</span>
+                <div className="leading-tight">
+                  <p className="font-display text-[14px] sm:text-[14.5px] font-bold text-[#0f1d2e] dark:text-white tracking-tight whitespace-nowrap">
+                    Aditya Choubey
+                  </p>
+                  <p className="text-[11.5px] sm:text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-0.5 whitespace-nowrap">
+                    Full Stack Developer
+                  </p>
+                </div>
+              </motion.div>
             </motion.div>
           </div>
 
-          {/* Right Side: Editorial Content */}
-          <div className="order-1 lg:order-2">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="text-teal-700 font-bold uppercase tracking-[0.25em] text-xs mb-3 block">
-                The Tech Visionary
+          {/* ============================================================ */}
+          {/* RIGHT COLUMN — Editorial Bio, Value Columns & Focus Strip    */}
+          {/* ============================================================ */}
+          <div className="lg:col-span-8 flex flex-col">
+            {/* Eyebrow */}
+            <motion.div {...fadeUp(0.05, 10)} className="flex items-center gap-3 mb-3">
+              <span className="text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.14em] text-[#184b31] dark:text-emerald-400">
+                ABOUT ME
               </span>
+              <span
+                className="w-10 h-[1.5px] bg-[#184b31]/75 dark:bg-emerald-400/75 rounded-full"
+                aria-hidden="true"
+              />
+            </motion.div>
 
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">
-                About <span className="text-teal-700">Me</span>
-              </h2>
+            {/* Main Heading with Hand-Drawn Forest-Green Underline */}
+            <motion.h2
+              {...fadeUp(0.1, 12)}
+              className="font-display text-[40px] sm:text-[50px] lg:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.06] text-[#0f1d2e] dark:text-white mb-7"
+            >
+              <span>More About </span>
+              <span className="relative inline-block text-[#184b31] dark:text-emerald-400">
+                Me
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 110 14"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  className="absolute left-[-4%] -bottom-2 w-[112%] h-[11px] text-[#184b31] dark:text-emerald-400 pointer-events-none select-none"
+                >
+                  <path
+                    d="M3 10.5C34 3.5 72 2.2 107 4.5"
+                    stroke="currentColor"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+            </motion.h2>
 
-              <div className="space-y-5 text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
-                <p>
-                  I'm <span className="text-slate-900 font-bold">Aditya Choubey</span>, a Frontend Developer and Community Builder dedicated to crafting intentional, high-performance digital experiences.
-                </p>
-                <p>
-                  Currently pushing boundaries in <span className="text-slate-800 font-medium italic">Information Technology</span>, I specialize in the intersection of <span className="text-teal-700 font-semibold">React</span>, <span className="text-cyan-700 font-semibold">Modern UI Systems</span>, and <span className="text-emerald-700 font-semibold">Community Leadership</span>.
-                </p>
+            {/* Paragraphs */}
+            <div className="space-y-4 text-[16px] sm:text-[17px] leading-[1.6] text-[#0f1d2e]/85 dark:text-slate-300 max-w-[700px] mb-9">
+              <motion.p {...fadeUp(0.16, 10)}>
+                I&apos;m a 3rd-year{' '}
+                <strong className="font-bold text-[#0f1d2e] dark:text-white">
+                  B.Tech IT
+                </strong>{' '}
+                student at GGSIPU who enjoys building practical products,
+                exploring new technologies and working on real-world problems.
+              </motion.p>
+              <motion.p {...fadeUp(0.22, 10)}>
+                I like to keep things simple — write clean code, ship useful
+                features and continuously learn through projects, internships
+                and tech communities.
+              </motion.p>
+            </div>
 
-                {/* Stat Counters */}
-                <div className="grid grid-cols-2 gap-4 sm:gap-6 pt-4">
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:shadow-card hover:border-teal-500/30 group transition-all">
-                    <h4 className="font-display text-4xl font-extrabold text-slate-900 group-hover:text-teal-700 transition-colors mb-1">
-                      10+
-                    </h4>
-                    <p className="text-xs uppercase tracking-wider font-semibold text-slate-500">
-                      Successful Events
-                    </p>
-                  </div>
-                  <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-soft hover:shadow-card hover:border-cyan-500/30 group transition-all">
-                    <h4 className="font-display text-4xl font-extrabold text-slate-900 group-hover:text-cyan-700 transition-colors mb-1">
-                      02
-                    </h4>
-                    <p className="text-xs uppercase tracking-wider font-semibold text-slate-500">
-                      Tech Foundations
-                    </p>
-                  </div>
-                </div>
+            {/* Three Horizontal Value Columns */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-y-5 sm:gap-y-0 mb-9">
+              {VALUES.map((item, idx) => {
+                const IconComponent = item.icon;
+                return (
+                  <motion.div
+                    key={item.id}
+                    {...fadeUp(0.28 + idx * 0.08, 12)}
+                    className={`${
+                      idx > 0
+                        ? 'sm:border-l sm:border-[#e2ebe4] dark:sm:border-white/10 sm:pl-5 lg:pl-6'
+                        : ''
+                    } ${idx < VALUES.length - 1 ? 'sm:pr-4 lg:pr-5' : ''}`}
+                  >
+                    <div className="about-value-item flex items-start gap-3.5 rounded-xl p-2 -m-2 h-full">
+                      <div className="about-value-icon-box w-11 h-11 rounded-[12px] bg-[#edf5ef] dark:bg-emerald-950/70 flex items-center justify-center shrink-0 mt-0.5">
+                        <IconComponent
+                          className="about-value-icon w-[21px] h-[21px] text-[#184b31] dark:text-emerald-400"
+                          strokeWidth={1.85}
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-display text-[17.5px] font-bold text-[#0f1d2e] dark:text-white tracking-tight leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-[13.5px] leading-[1.45] text-slate-600 dark:text-slate-400 mt-1">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
 
-                {/* Action CTAs */}
-                <div className="pt-6 flex flex-wrap gap-4">
-                  <a href="#contact" className="btn-primary">
-                    <span>Get in Touch</span>
-                    <ArrowRight size={16} />
-                  </a>
-                  <a href="#experience" className="btn-secondary">
-                    Explore Experience
-                  </a>
-                </div>
+            {/* Bottom Focus Strip */}
+            <motion.div
+              {...fadeUp(0.46, 12)}
+              className="w-full rounded-[18px] bg-[#f1f7f3] dark:bg-[#111b17] border border-[#e3ede6] dark:border-white/10 px-5 sm:px-7 py-4 sm:py-5 flex flex-col md:flex-row md:items-center gap-3 md:gap-6"
+            >
+              <div className="flex items-center gap-3 shrink-0">
+                <Target
+                  className="w-7 h-7 text-[#184b31] dark:text-emerald-400 shrink-0"
+                  strokeWidth={1.9}
+                  aria-hidden="true"
+                />
+                <h3 className="font-display text-[16.5px] sm:text-[17.5px] font-bold text-[#184b31] dark:text-emerald-400 tracking-tight whitespace-nowrap">
+                  Currently Focused On
+                </h3>
               </div>
+
+              <span
+                className="hidden md:block h-8 w-px bg-[#dce6df] dark:bg-white/12 shrink-0"
+                aria-hidden="true"
+              />
+
+              <p className="text-[14.5px] sm:text-[15px] leading-[1.52] text-[#0f1d2e]/85 dark:text-slate-300">
+                Building impactful projects, improving my DSA &amp; System
+                Design skills and preparing for full-time opportunities.
+              </p>
             </motion.div>
           </div>
         </div>

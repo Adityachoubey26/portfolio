@@ -47,13 +47,13 @@ const DotGrid = ({ className = "" }) => (
 
 export const Education = () => {
   return (
-    <section id="education" className="py-20 md:py-28 scroll-mt-24 relative overflow-hidden bg-transparent">
+    <section id="education" className="pt-8 pb-8 md:pt-9 md:pb-9 lg:pt-10 lg:pb-10 scroll-mt-24 relative overflow-hidden bg-transparent">
       {/* Subtle atmospheric ambient glow */}
       <div className="absolute top-[20%] -left-[10%] w-[500px] h-[500px] rounded-full bg-teal-400/10 blur-[130px] pointer-events-none -z-10" />
       <div className="absolute top-[35%] -right-[10%] w-[500px] h-[500px] rounded-full bg-cyan-400/10 blur-[130px] pointer-events-none -z-10" />
 
       {/* Decorative Dot Matrix on right */}
-      <div className="absolute top-24 right-4 sm:right-8 lg:right-16 hidden sm:block opacity-60">
+      <div className="absolute top-8 right-4 sm:right-8 lg:right-16 hidden sm:block opacity-60">
         <DotGrid />
       </div>
       <div className="absolute bottom-16 left-4 sm:left-8 hidden sm:block opacity-40">
@@ -131,29 +131,46 @@ export const Education = () => {
         </div>
 
         {/* Education Timeline & Cards Container */}
-        <div className="relative pl-6 sm:pl-10 lg:pl-12">
-          
-          {/* Vertical Timeline Connecting Line */}
-          <div className="absolute left-[11px] sm:left-[19px] lg:left-[23px] top-12 bottom-12 w-[2px] bg-teal-200/90 rounded-full" />
+        <div className="flex flex-col">
+          {educationData.map((edu, index) => {
+            const IconComp = edu.icon;
+            const isFirst = index === 0;
+            const isLast = index === educationData.length - 1;
 
-          {/* Cards Stack */}
-          <div className="flex flex-col gap-6 sm:gap-7">
-            {educationData.map((edu, index) => {
-              const IconComp = edu.icon;
+            return (
+              <React.Fragment key={index}>
+                {/* Timeline Row: dot, connector and card share exact vertical center */}
+                <div className="flex items-stretch">
+                  {/* Vertical Rail Column */}
+                  <div className="relative w-7 sm:w-9 shrink-0 flex flex-col items-center">
+                    <div
+                      aria-hidden="true"
+                      className={`w-[2px] flex-1 ${
+                        isFirst ? 'bg-transparent' : 'bg-teal-200/90'
+                      }`}
+                    />
+                    <motion.div
+                      initial={{ scale: 0.7, opacity: 0 }}
+                      whileInView={{ scale: 1, opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.15, duration: 0.4 }}
+                      className="relative z-10 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-teal-600 ring-4 ring-teal-100 shadow-sm shrink-0"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className={`w-[2px] flex-1 ${
+                        isLast ? 'bg-transparent' : 'bg-teal-200/90'
+                      }`}
+                    />
+                  </div>
 
-              return (
-                <div key={index} className="relative">
-                  
-                  {/* Timeline Circular Marker with Glow Ring */}
-                  <motion.div
-                    initial={{ scale: 0.7, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.15, duration: 0.4 }}
-                    className="absolute -left-6 sm:-left-10 lg:-left-12 top-1/2 -translate-y-1/2 -translate-x-1/2 z-20 flex items-center justify-center"
+                  {/* Subtle Horizontal Connector from dot to card */}
+                  <div
+                    aria-hidden="true"
+                    className="w-4 sm:w-6 lg:w-8 shrink-0 flex items-center"
                   >
-                    <div className="w-4 h-4 rounded-full bg-teal-600 ring-4 ring-teal-100 shadow-sm" />
-                  </motion.div>
+                    <span className="w-full h-[2px] bg-teal-200/90" />
+                  </div>
 
                   {/* Horizontal Education Card */}
                   <motion.div
@@ -161,7 +178,7 @@ export const Education = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.15, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="group relative bg-white rounded-3xl border border-slate-200/80 shadow-[0_2px_14px_rgba(15,23,42,0.04)] hover:shadow-card hover:border-teal-500/30 p-6 sm:p-8 lg:p-9 transition-all duration-300 hover:-translate-y-1"
+                    className="flex-1 min-w-0 group relative bg-white rounded-3xl border border-slate-200/80 shadow-[0_2px_14px_rgba(15,23,42,0.04)] hover:shadow-card hover:border-teal-500/30 p-6 sm:p-8 lg:p-9 transition-all duration-300 hover:-translate-y-1"
                   >
                     <div className="flex flex-col lg:flex-row items-start lg:items-center gap-6 sm:gap-8 lg:gap-10">
                       
@@ -226,12 +243,19 @@ export const Education = () => {
 
                     </div>
                   </motion.div>
-
                 </div>
-              );
-            })}
-          </div>
 
+                {/* Seamless Vertical Line Bridge Between Cards */}
+                {!isLast && (
+                  <div className="flex h-6 sm:h-7" aria-hidden="true">
+                    <div className="w-7 sm:w-9 shrink-0 flex justify-center">
+                      <div className="w-[2px] h-full bg-teal-200/90" />
+                    </div>
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
         </div>
 
       </div>

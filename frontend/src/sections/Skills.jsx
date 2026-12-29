@@ -329,7 +329,7 @@ const SkillCard = ({ skill }) => (
 
 export const Skills = () => {
   return (
-    <section id="skills" className="py-20 md:py-28 relative overflow-hidden bg-transparent">
+    <section id="skills" className="pt-8 pb-8 md:pt-9 md:pb-9 lg:pt-10 lg:pb-10 scroll-mt-24 relative overflow-hidden bg-transparent">
       {/* Subtle atmospheric ambient glow */}
       <div className="absolute top-[20%] -left-[10%] w-[500px] h-[500px] rounded-full bg-teal-400/10 blur-[130px] pointer-events-none -z-10" />
       <div className="absolute top-[30%] -right-[10%] w-[500px] h-[500px] rounded-full bg-cyan-400/10 blur-[130px] pointer-events-none -z-10" />
@@ -472,27 +472,6 @@ export const Skills = () => {
                     </div>
                   </div>
                 </div>
-
-                {/* Floating Direction Pill Badge */}
-                {isUp ? (
-                  <div className="absolute -left-2 sm:-left-3 bottom-6 z-30 pointer-events-none">
-                    <div className="bg-teal-50/95 backdrop-blur-md border border-teal-200/90 rounded-xl px-2.5 py-1 shadow-soft-xs text-center">
-                      <p className="text-[9px] font-bold text-teal-800 leading-tight">Moving</p>
-                      <p className="text-[9px] font-extrabold text-teal-700 leading-tight whitespace-nowrap">
-                        Bottom → Top
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="absolute -left-2 sm:-left-3 bottom-6 z-30 pointer-events-none">
-                    <div className="bg-sky-50/95 backdrop-blur-md border border-sky-200/90 rounded-xl px-2.5 py-1 shadow-soft-xs text-center">
-                      <p className="text-[9px] font-bold text-sky-800 leading-tight">Moving</p>
-                      <p className="text-[9px] font-extrabold text-sky-700 leading-tight whitespace-nowrap">
-                        Top → Bottom
-                      </p>
-                    </div>
-                  </div>
-                )}
               </div>
             );
           })}

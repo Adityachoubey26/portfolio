@@ -36,7 +36,7 @@
   }
   
   body {
-    background-color: #f8faf9;
+    background-color: #ffffff;
     color: #0f172a;
     font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -44,15 +44,20 @@
     overflow-x: hidden;
   }
 
+  .dark body {
+    background-color: #0b110e;
+    color: #f1f5f3;
+  }
+
   ::selection {
-    background-color: rgba(13, 148, 136, 0.2);
-    color: #0f766e;
+    background-color: rgba(20, 75, 48, 0.16);
+    color: #0d2e1e;
   }
 }
 
 @layer components {
   .container-custom {
-    @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-12;
+    @apply max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10;
   }
 
   /* Buttons */
@@ -254,6 +259,95 @@
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
 }
 
+/* Tech Stack Infinite Horizontal Marquee (Right to Left) */
+@keyframes techStackMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tech-marquee-track {
+  animation: techStackMarquee 65s linear infinite;
+  will-change: transform;
+}
+
+.tech-marquee-viewport:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hero Achievement Statistics Panel */
+.hero-stats-panel {
+  box-shadow: 0 10px 30px -16px rgba(15, 29, 46, 0.14);
+}
+
+.hero-stat-item {
+  transition: background-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-stat-item:hover {
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.dark .hero-stat-item:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.hero-stat-icon-box {
+  transition: background-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-stat-item:hover .hero-stat-icon-box {
+  background-color: #d8e9dd;
+}
+
+.dark .hero-stat-item:hover .hero-stat-icon-box {
+  background-color: rgba(6, 78, 59, 0.75);
+}
+
+.hero-stat-icon {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-stat-item:hover .hero-stat-icon {
+  transform: scale(1.07);
+}
+
+/* About Me Value Columns */
+.about-value-item {
+  transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-value-item:hover {
+  background-color: rgba(237, 245, 239, 0.55);
+}
+
+.dark .about-value-item:hover {
+  background-color: rgba(16, 185, 129, 0.06);
+}
+
+.about-value-icon-box {
+  transition: background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-value-item:hover .about-value-icon-box {
+  background-color: #dcebe0;
+}
+
+.dark .about-value-item:hover .about-value-icon-box {
+  background-color: rgba(6, 78, 59, 0.78);
+}
+
+.about-value-icon {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-value-item:hover .about-value-icon {
+  transform: scale(1.07);
+}
+
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -266,8 +360,24 @@
   }
   .animate-marquee-up,
   .animate-marquee-down,
-  .animate-marquee-left {
+  .animate-marquee-left,
+  .tech-marquee-track {
     animation: none !important;
+    transform: none !important;
+  }
+  .tech-marquee-track {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .tech-marquee-track > ul:first-child {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+  .tech-marquee-duplicate {
+    display: none;
+  }
+  .hero-stat-item:hover .hero-stat-icon,
+  .about-value-item:hover .about-value-icon {
     transform: none !important;
   }
 }

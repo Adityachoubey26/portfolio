@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -7,11 +8,24 @@ export default {
   theme: {
     extend: {
       colors: {
+        forest: {
+          50: "#edf5f0",
+          100: "#d6e9dd",
+          200: "#aed3bc",
+          300: "#7bb594",
+          400: "#49926b",
+          500: "#28734d",
+          600: "#1a5c3b",
+          700: "#144b30",
+          800: "#113d28",
+          900: "#0d2e1e",
+          DEFAULT: "#144b30",
+        },
         // Core design system tokens (Light-first)
         canvas: {
-          DEFAULT: "#f8faf9", // soft off-white / very light gray-green
-          subtle: "#f0f4f2",
-          muted: "#e8efeb",
+          DEFAULT: "#ffffff",
+          subtle: "#f7f9f8",
+          muted: "#eef2ef",
         },
         surface: {
           DEFAULT: "#ffffff",

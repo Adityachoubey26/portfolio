@@ -139,13 +139,13 @@ const CommunityCard = ({ community, index }) => {
 
 export const Community = () => {
   return (
-    <section id="ecosystems" className="py-20 md:py-28 scroll-mt-24 relative overflow-hidden bg-transparent">
+    <section id="ecosystems" className="pt-8 pb-8 md:pt-9 md:pb-9 lg:pt-10 lg:pb-10 scroll-mt-24 relative overflow-hidden bg-transparent">
       {/* Subtle atmospheric ambient glow */}
       <div className="absolute top-[20%] -left-[10%] w-[500px] h-[500px] rounded-full bg-teal-400/10 blur-[130px] pointer-events-none -z-10" />
       <div className="absolute top-[35%] -right-[10%] w-[500px] h-[500px] rounded-full bg-cyan-400/10 blur-[130px] pointer-events-none -z-10" />
 
       {/* Decorative Dot Matrix on right */}
-      <div className="absolute top-24 right-4 sm:right-8 lg:right-16 hidden sm:block opacity-60">
+      <div className="absolute top-8 right-4 sm:right-8 lg:right-16 hidden sm:block opacity-60">
         <DotGrid />
       </div>
       <div className="absolute bottom-16 right-4 sm:right-8 lg:right-16 hidden sm:block opacity-60">

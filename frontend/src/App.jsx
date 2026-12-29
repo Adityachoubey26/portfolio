@@ -54,11 +54,11 @@ function App() {
     <Router>
       <ScrollToTop />
       <AnchorScroll />
-      <div className="min-h-screen bg-canvas text-slate-900 font-sans relative overflow-x-hidden">
-        {/* Subtle Light Ambient Background (soft teal, cyan, mint) */}
+      <div className="min-h-screen bg-white dark:bg-[#0b110e] text-slate-900 dark:text-slate-100 font-sans relative overflow-x-hidden transition-colors duration-200">
+        {/* Clean White / Dark Editorial Canvas */}
         <AmbientBackground />
 
-        {/* Floating Light Navbar */}
+        {/* Minimal Sticky Navbar */}
         <Navbar />
 
         <main className="relative z-10">
